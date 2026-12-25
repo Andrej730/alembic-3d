@@ -9,6 +9,7 @@ the repo-root `pyproject.toml`, so a local run matches CI exactly.
 | `wheel_deps_prepare.sh` | `before-all` | once per OS | Download Boost + Imath sources, bootstrap b2, patch Imath's python CMake for manylinux |
 | `wheel_deps_build.sh` | `before-build` | once per Python version | Build **shared** Boost.Python + Imath/PyImath against that interpreter into `DEPS_DIR` |
 | `compute_matrix.py` | (CI matrix) | once per workflow | Emit the CPython version matrix from `[tool.cibuildwheel].build` so `wheels.yml` never hardcodes it |
+| `build_tools.sh` | none (own CI job) | once per OS | Build the command-line tools (`abcls`, `abcdiff`, `abcconvert`, ...) with static Imath, HDF5 and zlib, and package them for the release |
 
 The `test-command` is `pytest` (configured in `pyproject.toml`); the upstream
 suite is bootstrapped by `python/PyAlembic/Tests/conftest.py`, which aliases the
