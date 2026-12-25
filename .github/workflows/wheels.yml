@@ -173,6 +173,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write          # required to create/update releases
+      id-token: write          # attestations: sign with the workflow's identity
+      attestations: write
+      artifact-metadata: write
     steps:
       - name: Download all wheels
         uses: actions/download-artifact@v4
@@ -187,6 +190,13 @@ jobs:
           pattern: tools-*
           path: dist
           merge-multiple: true
+
+      # Signed proof that the files were built by this workflow. Verify with:
+      #   gh attestation verify <file> --repo <owner>/<repo>
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/*
 
       - name: Publish release
         env:
