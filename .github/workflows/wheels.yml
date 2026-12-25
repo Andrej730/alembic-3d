@@ -74,10 +74,10 @@ jobs:
       # also caches its compiled Boost.Python + Imath so unchanged deps are
       # restored instead of recompiled.
       matrix:
-        # macos-14 = arm64 (Apple Silicon). Intel macOS (macos-13) was retired
+        # macos-15 = arm64 (Apple Silicon). Intel macOS (macos-13) was retired
         # by GitHub and Intel runners are now paid-only, so x86_64 macOS wheels
         # are not built; Intel Mac users can build from source.
-        os: [ubuntu-24.04, windows-2022, macos-14]
+        os: [ubuntu-24.04, windows-2022, macos-15]
         # Derived from pyproject's [tool.cibuildwheel].build (see compute-matrix).
         py: ${{ fromJSON(needs.compute-matrix.outputs.py) }}
         include:
@@ -88,7 +88,7 @@ jobs:
             cache_path: /tmp/wheel-deps
           - os: windows-2022
             cache_path: C:/wheel-deps
-          - os: macos-14
+          - os: macos-15
             cache_path: /Users/runner/wheel-deps
     env:
       # Build only this job's Python version (overrides pyproject build list).
