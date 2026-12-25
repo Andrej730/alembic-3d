@@ -39,7 +39,7 @@ CMAKE_MINIMUM_REQUIRED(VERSION 3.29)
 # version. The optional 4th digit is the alembic3d wheel re-release number for
 # packaging-only releases (e.g. 1.8.12.1 = upstream 1.8.12, wheel revision 1).
 # Drop it when syncing to a new upstream version.
-PROJECT(Alembic VERSION 1.8.12.1)
+PROJECT(Alembic VERSION 1.8.12.2)
 
 MESSAGE(STATUS "CMAKE SYSTEM NAME: ${CMAKE_SYSTEM_NAME}")
 
