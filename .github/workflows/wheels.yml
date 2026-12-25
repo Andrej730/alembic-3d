@@ -77,14 +77,14 @@ jobs:
         # macos-15 = arm64 (Apple Silicon). Intel macOS (macos-13) was retired
         # by GitHub and Intel runners are now paid-only, so x86_64 macOS wheels
         # are not built; Intel Mac users can build from source.
-        os: [ubuntu-24.04, windows-2022, macos-15]
+        os: [ubuntu-latest, windows-2022, macos-15]
         # Derived from pyproject's [tool.cibuildwheel].build (see compute-matrix).
         py: ${{ fromJSON(needs.compute-matrix.outputs.py) }}
         include:
           # Host path that holds the compiled deps and is cached. On Linux it is
           # bind-mounted into the manylinux container (see CIBW_CONTAINER_ENGINE)
           # so the container's writes persist to the host for caching.
-          - os: ubuntu-24.04
+          - os: ubuntu-latest
             cache_path: /tmp/wheel-deps
           - os: windows-2022
             cache_path: C:/wheel-deps
