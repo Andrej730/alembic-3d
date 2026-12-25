@@ -35,6 +35,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: C++",
     "Topic :: Multimedia :: Graphics :: 3D Modeling",
 ]
@@ -100,7 +101,7 @@ PYALEMBIC_BUNDLE_IMATH_DIR = { env = "PYALEMBIC_BUNDLE_IMATH_DIR", default = "" 
 # cibuildwheel: matrix + per-platform dependency provisioning.
 # ---------------------------------------------------------------------------
 [tool.cibuildwheel]
-build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*"]
+build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*", "cp315-*"]
 # musllinux/32-bit are out of scope; VFX tooling is glibc/64-bit.
 skip = ["*-musllinux_*", "*_i686", "*-win32", "*t-*"]
 build-verbosity = 1
