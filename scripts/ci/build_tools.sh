@@ -40,6 +40,9 @@ case "$(uname -s)" in
         ;;
 esac
 DEPS="$WORK_DIR/deps"
+# A bare "--parallel" makes GNU make start unlimited jobs, which runs CI
+# machines out of memory.
+JOBS="$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
 fetch() {  # name url sha256
     curl -fsSL --retry 3 "$2" -o "$WORK_DIR/$1.tar.gz"
@@ -61,7 +64,7 @@ build() {  # name source-dir [cmake args...]
         -DCMAKE_POLICY_DEFAULT_CMP0091=NEW \
         -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded \
         "$@"
-    cmake --build "$WORK_DIR/build-$name" --config Release --parallel
+    cmake --build "$WORK_DIR/build-$name" --config Release --parallel "$JOBS"
     cmake --install "$WORK_DIR/build-$name" --config Release
 }
 
