@@ -28,9 +28,8 @@ license = "BSD-3-Clause"
 # the Boost.Python (BSL-1.0) notice; Imath-LICENSE.md covers the vendored Imath /
 # PyImath binaries (BSD-3-Clause requires reproducing the notice for binaries).
 license-files = ["LICENSE.txt", "THIRD-PARTY.txt", "licenses/Imath-LICENSE.md"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -101,7 +100,7 @@ PYALEMBIC_BUNDLE_IMATH_DIR = { env = "PYALEMBIC_BUNDLE_IMATH_DIR", default = "" 
 # cibuildwheel: matrix + per-platform dependency provisioning.
 # ---------------------------------------------------------------------------
 [tool.cibuildwheel]
-build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*", "cp315-*"]
+build = ["cp311-*", "cp312-*", "cp313-*", "cp314-*", "cp315-*"]
 # musllinux/32-bit are out of scope; VFX tooling is glibc/64-bit.
 skip = ["*-musllinux_*", "*_i686", "*-win32", "*t-*"]
 build-verbosity = 1
