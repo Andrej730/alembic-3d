@@ -33,28 +33,28 @@ jobs:
           cxx-compiler: g++
           cc-compiler: gcc
           compiler-desc: gcc11.2.1
-          vfx-cy: 2024
+          vfx-cy: 2024.12
         - build: 2
           build-type: Release
           cxx-standard: 17
           cxx-compiler: clang++
           cc-compiler: clang
           compiler-desc: clang15.0
-          vfx-cy: 2024
+          vfx-cy: 2024.12
         - build: 3
           build-type: Debug
           cxx-standard: 17
           cxx-compiler: g++
           cc-compiler: gcc
           compiler-desc: gcc11.2.1
-          vfx-cy: 2024
+          vfx-cy: 2024.12
         - build: 4
           build-type: Debug
           cxx-standard: 17
           cxx-compiler: clang++
           cc-compiler: clang
           compiler-desc: clang15.0
-          vfx-cy: 2024
+          vfx-cy: 2024.12
     env:
       CXX: ${{ matrix.cxx-compiler }}
       CC: ${{ matrix.cc-compiler }}
@@ -101,7 +101,7 @@ jobs:
         build: [1, 2, 3, 4]
         include:
           # --------------------------------------------------------------------
-          # MacOS 14
+          # MacOS 15
           # --------------------------------------------------------------------
           # Release
           - build: 1
@@ -109,7 +109,7 @@ jobs:
             build-type: Release
             build-shared: 'ON'
             cxx-standard: 17
-            osver: 14
+            osver: 15
 
           # Debug
           - build: 2
@@ -117,7 +117,7 @@ jobs:
             build-type: Debug
             build-shared: 'ON'
             cxx-standard: 17
-            osver: 14
+            osver: 15
 
           # Release
           - build: 3
@@ -125,7 +125,7 @@ jobs:
             build-type: Release
             build-shared: 'ON'
             cxx-standard: 17
-            osver: 14
+            osver: 15
 
           # Debug
           - build: 4
@@ -133,7 +133,7 @@ jobs:
             build-type: Debug
             build-shared: 'ON'
             cxx-standard: 17
-            osver: 14
+            osver: 15
 
     steps:
       - name: Checkout

@@ -84,11 +84,6 @@ tries the imported targets first (unchanged behaviour where Imath exports them),
 then falls back to `find_library` on the version-suffixed soname and propagates
 Imath's include dirs so the PyImath headers are found.
 
-### `python/PyAlembic/Tests/{testCollections,testCurves,testTypes,testPropExcept}.py`
-Replaced `assertEquals` → `assertEqual` and `failUnlessRaises` → `assertRaises`.
-These unittest aliases were removed in Python 3.12; the change lets the upstream
-test suite run on the versions we build (3.10–3.13). No test logic changes.
-
 ## Deleted files
 
 | File | Why |
@@ -207,11 +202,6 @@ pipx run cibuildwheel --only cp312-win_amd64
 ## Notes for merging upstream
 - The upstream-file edits are intentionally small and default to upstream
   behaviour; conflicts should be rare and localised.
-- The four `python/PyAlembic/Tests/*.py` edits (`assertEquals`→`assertEqual`,
-  `failUnlessRaises`→`assertRaises`) exist only because this fork branched from
-  an older upstream. Current upstream `master` already uses the 3.12-safe
-  spellings (verified in `testTypes.py`), so **drop these local edits when
-  syncing to an upstream that includes them** — they will otherwise conflict.
 - `wheel_deps_prepare.sh` patches Imath's Python CMake with `sed` rather than a
   context diff, so it tolerates minor Imath reformatting. Dependency versions
   (`BOOST_VERSION`, `IMATH_VERSION`) are pinned there and overridable by env.
